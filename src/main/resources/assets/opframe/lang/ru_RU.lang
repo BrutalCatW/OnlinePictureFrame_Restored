@@ -1,0 +1,15 @@
+tile.opframe.name=Онлайн Фоторамка
+
+label.opframe.not_authorized=Нет прав для изменения картинки
+label.opframe.insufficient_rights=Недостаточно прав менять картинку
+
+download.exception.forbidden=Доступ запрещен
+download.exception.notfound=Не найдено
+download.exception.invalid=Не удалось загрузить изображение
+download.exception.gif=Ошибка парсинга GIF
+
+config.opframe.urlPrefix.comment=Префикс URL для добавления к относительным адресам
+config.opframe.useProxy.comment=Включить HTTP прокси для загрузки изображений
+config.opframe.proxyHost.comment=Адрес HTTP прокси сервера
+config.opframe.proxyPort.comment=Порт HTTP прокси
+config.opframe.enableDebugLogging.comment=Включить отладочный вывод в консоль

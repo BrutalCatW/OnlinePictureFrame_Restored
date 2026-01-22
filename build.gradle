@@ -1,0 +1,44 @@
+plugins {
+    id 'com.gtnewhorizons.gtnhconvention'
+}
+
+dependencies {
+    // Apache HttpClient for proxy authentication (HTTPS through HTTP proxy)
+    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
+
+    // VLC support for video playback
+    implementation 'uk.co.caprica:vlcj:3.10.1'
+    // Updated JNA to 5.13.0 for Java 9+ compatibility (fixes 'daemon' field error)
+    implementation 'net.java.dev.jna:jna:5.13.0'
+    implementation 'net.java.dev.jna:jna-platform:5.13.0'
+}
+
+configurations {
+    // Create configuration for libraries to embed WITH transitive dependencies
+    embed {
+        transitive = true  // Include transitive dependencies!
+    }
+    implementation.extendsFrom(embed)
+}
+
+dependencies {
+    // Mark libraries for embedding
+    embed 'org.apache.httpcomponents:httpclient:4.5.13'
+    embed 'uk.co.caprica:vlcj:3.10.1'
+    embed 'net.java.dev.jna:jna:5.13.0'
+    embed 'net.java.dev.jna:jna-platform:5.13.0'
+}
+
+jar {
+    // Only embed libraries from 'embed' configuration (with transitives)
+    from {
+        configurations.embed.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+
+    exclude 'META-INF/MANIFEST.MF'
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

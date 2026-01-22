@@ -1,0 +1,16 @@
+[
+{
+  "modid": "opframe",
+  "name": "OnlinePictureFrame Restored",
+  "description": "Display images and videos from URLs in Minecraft. Supports animated GIFs, videos (with VLC), and custom sizing. Restored version with full deobfuscated code, HTTP proxy support, and configurable URL prefix.",
+  "version": "${modVersion}",
+  "mcversion": "${minecraftVersion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["CreativeMD", "microwin7", "BrutalCat"],
+  "credits": "Original by CreativeMD, deobfuscation and restoration by BrutalCat",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]

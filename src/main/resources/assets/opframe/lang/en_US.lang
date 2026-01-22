@@ -1,0 +1,15 @@
+tile.opframe.name=Online Picture Frame
+
+label.opframe.not_authorized=Not authorized to change picture
+label.opframe.insufficient_rights=Insufficient rights to change picture
+
+download.exception.forbidden=Forbidden
+download.exception.notfound=Not found
+download.exception.invalid=Could not download image
+download.exception.gif=Failed to parse GIF
+
+config.opframe.urlPrefix.comment=URL prefix to prepend to relative URLs
+config.opframe.useProxy.comment=Enable HTTP proxy for image downloads
+config.opframe.proxyHost.comment=HTTP proxy hostname
+config.opframe.proxyPort.comment=HTTP proxy port
+config.opframe.enableDebugLogging.comment=Enable debug logging to console
