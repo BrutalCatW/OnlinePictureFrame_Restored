@@ -13,6 +13,7 @@ import org.lwjgl.opengl.GL11;
 public class GuiTextfield extends GuiControl {
 
     private static final FontRenderer flipped;
+    private static final int MAX_LENGTH = 512; // Maximum text length for long URLs
     public String downloader;
     private boolean rotation = false;
     private int posX;
@@ -75,7 +76,7 @@ public class GuiTextfield extends GuiControl {
 
         int var10 = Math.min(this.posX, this.visibleFrame);
         j = Math.max(this.posX, this.visibleFrame);
-        k = 44 - this.downloader.length() - (var10 - this.visibleFrame);
+        k = MAX_LENGTH - this.downloader.length() - (var10 - this.visibleFrame);
         if (this.downloader.length() > 0) {
             s1 = s1 + this.downloader.substring(0, var10);
         }
@@ -350,7 +351,7 @@ public class GuiTextfield extends GuiControl {
             j1 = flipped.drawStringWithShadow(flag2, 4, i1, enabledColor);
         }
 
-        boolean var14 = this.posX < this.downloader.length() || this.downloader.length() >= 44;
+        boolean var14 = this.posX < this.downloader.length() || this.downloader.length() >= MAX_LENGTH;
         int k1 = j1;
         if (!flag) {
             k1 = j > 0 ? 4 + super.sizeY : 4;
