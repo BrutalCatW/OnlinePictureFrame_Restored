@@ -22,11 +22,11 @@ public class OPFrameConfig {
     public int defaultRenderDistance = 512;
 
     // Feature toggles
-    public boolean enableVLCSupport = false;
+    public boolean enableVLCSupport = true; // Enabled by default - VLC is commonly installed
     public boolean enableDebugLogging = false;
 
     // Video audio settings
-    public boolean enableVideoAudio = false;
+    public boolean enableVideoAudio = true; // Enabled by default for 3D positional audio
     public int videoAudioDistance = 16;
 
     /**
@@ -141,7 +141,7 @@ public class OPFrameConfig {
             enableVLCSupport = config.getBoolean(
                     "enableVLCSupport",
                     Configuration.CATEGORY_GENERAL,
-                    false,
+                    true, // Default: enabled
                     "Enable VLC media player support for video playback (requires VLC installed)");
             enableDebugLogging = config.getBoolean(
                     "enableDebugLogging",
@@ -153,7 +153,7 @@ public class OPFrameConfig {
             enableVideoAudio = config.getBoolean(
                     "enableVideoAudio",
                     Configuration.CATEGORY_GENERAL,
-                    false,
+                    true, // Default: enabled
                     "Enable 3D positional audio for videos (sound gets quieter with distance)");
             videoAudioDistance = config.getInt(
                     "videoAudioDistance",
@@ -189,9 +189,9 @@ public class OPFrameConfig {
             config.get(Configuration.CATEGORY_GENERAL, "proxyPassword", "").set(proxyPassword);
             config.get(Configuration.CATEGORY_GENERAL, "maxActiveDownloads", 5).set(maxActiveDownloads);
             config.get(Configuration.CATEGORY_GENERAL, "defaultRenderDistance", 512).set(defaultRenderDistance);
-            config.get(Configuration.CATEGORY_GENERAL, "enableVLCSupport", false).set(enableVLCSupport);
+            config.get(Configuration.CATEGORY_GENERAL, "enableVLCSupport", true).set(enableVLCSupport);
             config.get(Configuration.CATEGORY_GENERAL, "enableDebugLogging", false).set(enableDebugLogging);
-            config.get(Configuration.CATEGORY_GENERAL, "enableVideoAudio", false).set(enableVideoAudio);
+            config.get(Configuration.CATEGORY_GENERAL, "enableVideoAudio", true).set(enableVideoAudio);
             config.get(Configuration.CATEGORY_GENERAL, "videoAudioDistance", 16).set(videoAudioDistance);
 
         } catch (Exception e) {
