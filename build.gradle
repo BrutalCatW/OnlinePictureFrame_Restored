@@ -1,28 +1,43 @@
-plugins {
-    id 'com.gtnewhorizons.gtnhconvention'
+buildscript {
+    repositories {
+        mavenCentral()
+        maven {
+            name 'forge'
+            url 'https://maven.minecraftforge.net'
+        }
+        maven { url 'https://jitpack.io' }
+    }
+    dependencies {
+        classpath('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
+            changing = true
+        }
+    }
 }
 
-dependencies {
-    // Apache HttpClient for proxy authentication (HTTPS through HTTP proxy)
-    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
+apply plugin: 'forge'
 
-    // VLC support for video playback
-    implementation 'uk.co.caprica:vlcj:3.10.1'
-    // Updated JNA to 5.13.0 for Java 9+ compatibility (fixes 'daemon' field error)
-    implementation 'net.java.dev.jna:jna:5.13.0'
-    implementation 'net.java.dev.jna:jna-platform:5.13.0'
+repositories {
+    mavenCentral()
 }
 
 configurations {
-    // Create configuration for libraries to embed WITH transitive dependencies
-    embed {
-        transitive = true  // Include transitive dependencies!
-    }
+    embed { transitive = true }
     implementation.extendsFrom(embed)
 }
 
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+version = "2.0.0"
+archivesBaseName = "OnlinePictureFrame_Restored"
+
+minecraft {
+    version = "1.7.10-10.13.4.1614-1.7.10"
+    runDir = "run"
+}
+
 dependencies {
-    // Mark libraries for embedding
     embed 'org.apache.httpcomponents:httpclient:4.5.13'
     embed 'uk.co.caprica:vlcj:3.10.1'
     embed 'net.java.dev.jna:jna:5.13.0'
@@ -30,15 +45,12 @@ dependencies {
 }
 
 jar {
-    // Only embed libraries from 'embed' configuration (with transitives)
     from {
         configurations.embed.collect { it.isDirectory() ? it : zipTree(it) }
     }
-
     exclude 'META-INF/MANIFEST.MF'
     exclude 'META-INF/*.SF'
     exclude 'META-INF/*.DSA'
     exclude 'META-INF/*.RSA'
-
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
